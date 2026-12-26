@@ -15,12 +15,11 @@ Mở URL Vite in ra. Chọn Quản lý QR ở chân trang và nhập mật khẩ
 
 ## Đưa lên GitHub Pages
 
-1. Đưa **nội dung** gói mã nguồn lên nhánh `main`. Giữ cả `.github/workflows/pages.yml`, `.gitignore` và `package-lock.json`. Nếu làm trực tiếp trong thư mục dự án, dùng Git để áp dụng quy tắc bỏ qua tệp. Khi tải bằng giao diện web, chỉ dùng nội dung ZIP đã lọc.
-2. Trong repository, mở **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-3. Vào **Actions → Publish LEAFLOW → Run workflow** nếu lần chạy đầu diễn ra trước khi bật Pages. Những lần đẩy thay đổi lên `main` sau đó sẽ tự build và phát hành thư mục `dist/`.
-4. Mở URL do GitHub trả về, thường có dạng `https://TEN.github.io/REPO/`. Xác nhận phim, xoay lon và quà tặng. Kiểm tra chuyển hướng `qr.html?go=event_openday` trước khi in QR. Trang dùng đường dẫn tương đối cho cả tên miền riêng và thư mục con.
+Mã nguồn nằm trên nhánh `main` của [hayd6/leaflow](https://github.com/hayd6/leaflow). Sửa trực tiếp trong thư mục dự án rồi commit và push qua Git. Git bỏ qua ảnh gốc trong `originals/` và thư mục build `dist/`.
 
-Nếu chọn phát hành trực tiếp từ nhánh tĩnh, chỉ giải nén gói **leaflow-pages.zip** vào nhánh đó và chọn **Deploy from a branch**. Gói tĩnh dùng `campaign-config.json` ngay cạnh `index.html`.
+1. Trong repository, mở **Settings → Pages → Build and deployment → Source** và chọn **GitHub Actions**.
+2. Sau khi bật Pages, vào **Actions → Publish LEAFLOW → Run workflow** để chạy lần đầu nếu cần. Khi có thay đổi được đẩy lên `main`, workflow sẽ build và đăng nội dung `dist/`.
+3. Khi lượt chạy thành công, mở địa chỉ hiển thị trong **Settings → Pages**. Kiểm tra đường dẫn chuyển hướng `qr.html?go=event_openday` trước khi in QR.
 
 Tham khảo [hướng dẫn triển khai Vite trên GitHub Pages](https://vite.dev/guide/static-deploy.html#github-pages).
 
