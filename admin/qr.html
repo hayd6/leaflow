@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Mã QR chiến dịch · Matcha Leaflow</title>
+  </head>
+  <body class="qr-page">
+    <form id="qr-login">
+      <p class="eyebrow">MATCHA LEAFLOW</p>
+      <h1>Quản lý QR</h1>
+      <label for="qr-password">Mật khẩu</label>
+      <input
+        id="qr-password"
+        type="password"
+        inputmode="numeric"
+        autocomplete="current-password"
+        required
+        autofocus
+      />
+      <p role="alert" id="qr-error"></p>
+      <button class="button dark" type="submit">Mở trình chỉnh sửa</button>
+      <a href="../">← Về trang chính</a>
+    </form>
+    <main class="section-wrap" id="qr-tool" hidden>
+      <a href="../">← Về Matcha LEAFLOW</a> ·
+      <button type="button" class="link-button" id="qr-lock">Khóa lại</button>
+      <h2>QR chiến dịch</h2>
+      <p>
+        Chọn nguồn quét để xuất PNG. Mỗi mã chiến dịch đi qua trang chuyển hướng
+        trên GitHub Pages, giúp bạn đổi đích sau khi in.
+      </p>
+      <div class="qr-grid">
+        <div>
+          <label for="origin">URL thư mục website đã triển khai</label>
+          <input id="origin" type="url" required />
+          <label for="common"
+            >Đích chung sau khi quét (mặc định về trang chính)</label
+          >
+          <input id="common" type="url" placeholder="https://…" />
+          <label for="source-select">Nguồn quét</label>
+          <select id="source-select"></select>
+          <label for="destination"
+            >Đích riêng cho nguồn này (để trống để dùng URL chung)</label
+          >
+          <input id="destination" type="url" placeholder="https://…" />
+          <label for="pattern"
+            >Nội dung QR voucher · {code} sẽ được thay bằng mã thật trên
+            thẻ</label
+          >
+          <input id="pattern" type="text" maxlength="500" required />
+          <p class="footnote">
+            Ví dụ https://example.org/doi-ma?id={code}. Mặc định QR chứa chuỗi
+            mã ưu đãi.
+          </p>
+          <button id="config-download" class="button dark">
+            Tải campaign-config.json
+          </button>
+          <p class="footnote">
+            Để áp dụng thay đổi, thay file trong thư mục public/ rồi đưa bản mới
+            lên GitHub Pages. Các chỉnh sửa ở đây chỉ dùng để xem thử và xuất
+            file.
+          </p>
+        </div>
+        <div>
+          <p role="status" id="qr-status"></p>
+          <div id="qr-previews">
+            <h3>QR theo nguồn</h3>
+            <div class="qr-output"><canvas id="campaign-code"></canvas></div>
+            <p class="qr-links" id="qr-route"></p>
+            <a class="button dark" id="qr-download">Tải QR PNG</a>
+            <h3>QR voucher mẫu</h3>
+            <div class="qr-output"><canvas id="sample-code"></canvas></div>
+            <p class="qr-links" id="qr-value"></p>
+            <a
+              class="button outline"
+              id="sample-download"
+              download="leaflow-voucher-mau.png"
+              >Tải QR mẫu</a
+            >
+          </div>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/qr-tool.js"></script>
+  </body>
+</html>

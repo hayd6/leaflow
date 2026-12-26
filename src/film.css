@@ -1,0 +1,148 @@
+.film video {
+  cursor: pointer;
+}
+.film .film-controls {
+  position: absolute;
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 94%;
+  max-width: 510px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  border-radius: 40px;
+  background: rgba(20, 49, 27, 0.92);
+  color: #fffbed;
+  box-shadow: 0 4px 18px #0c270932;
+  backdrop-filter: blur(10px);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.film-controls button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  height: 36px;
+  width: 36px;
+  border-radius: 50%;
+  padding: 0;
+}
+.film-controls button:hover {
+  background: #ffffff24;
+}
+.film-controls svg {
+  width: 17px;
+  height: 17px;
+}
+.film-controls #film-play {
+  background: var(--yellow);
+  color: var(--ink);
+  margin-right: 3px;
+}
+#film-play svg:not(:last-child) {
+  fill: currentColor;
+  width: 16px;
+}
+.film-controls button svg:not(:first-child),
+.film-controls .alternate svg:first-child,
+.film[data-playback="playing"] #film-play svg:first-child,
+.film[data-playback="ended"] #film-play svg:first-child {
+  display: none;
+}
+.film[data-playback="playing"] #film-play svg:nth-child(2),
+.film[data-playback="ended"] #film-play svg:last-child,
+.film-controls button.alternate svg:last-child {
+  display: block;
+}
+#film-seek {
+  flex: 1;
+  min-width: 24px;
+  width: 0;
+  height: 34px;
+  appearance: none;
+  cursor: pointer;
+  margin: 0 4px;
+  background: linear-gradient(
+      to right,
+      var(--yellow) var(--progress),
+      #ffffff54 var(--progress)
+    )
+    center/100% 3px no-repeat;
+}
+#film-seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  background: var(--yellow);
+  border-radius: 50%;
+}
+#film-seek::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  background: var(--yellow);
+  border-radius: 50%;
+  border: 0;
+}
+.film .film-controls,
+.film .film-skip {
+  transition: opacity 0.24s;
+}
+.film.idle:not(:has(:focus-visible)) :is(.film-controls, .film-skip) {
+  opacity: 0;
+  pointer-events: none;
+}
+#film-message:not(:empty) {
+  position: absolute;
+  inset: 45% 8% auto;
+  background: var(--ink);
+  text-align: center;
+  padding: 12px;
+  border-radius: 12px;
+}
+.film:fullscreen {
+  transform: none !important;
+  border-radius: 0;
+  background: #101d11;
+  display: grid;
+  place-items: center;
+}
+.film:fullscreen video {
+  object-fit: contain;
+  height: 100%;
+  width: 100%;
+}
+.film:fullscreen .film-controls {
+  bottom: 1%;
+}
+@media (max-width: 340px) {
+  .film-controls button {
+    width: 31px;
+    height: 31px;
+  }
+  .film .film-controls {
+    gap: 1px;
+  }
+}
+.film-enable-sound {
+  position: absolute;
+  left: 9px;
+  top: 9px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 0.71rem;
+  font-weight: 800;
+  border: 0;
+  border-radius: 30px;
+  padding: 8px 10px;
+}
+@media (max-width: 340px) {
+  .film-enable-sound {
+    top: 48px;
+  }
+}

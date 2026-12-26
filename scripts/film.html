@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" /><title>LEAFLOW • Render</title>
+  <canvas id="output" width="720" height="1280"></canvas>
+  <script type="module">
+    import "/src/fonts.js";
+    import { createCans } from "/src/cans.js";
+    const out = document.getElementById("output"),
+      c = out.getContext("2d");
+    const gl = document.createElement("canvas"),
+      engine = await createCans(gl, true);
+    engine.resize(720, 1280);
+    await Promise.all(
+      [600, 800].map((w) =>
+        document.fonts.load(w + ' 50px "Be Vietnam Pro"', "Nhịp ấ mờ"),
+      ),
+    );
+    const clamp = (x) => Math.min(1, Math.max(0, x)),
+      ease = (x) => clamp(x) ** 2 * (3 - 2 * clamp(x));
+    function text(str, y, size, weight = 800, color = "#f9f8e9") {
+      c.textAlign = "center";
+      c.fillStyle = color;
+      c.font = weight + " " + size + 'px "Be Vietnam Pro"';
+      c.fillText(str, 360, y, 640);
+    }
+    function shade(top, alpha) {
+      const y = top ? 0 : 1280;
+      const g = c.createLinearGradient(0, y, 0, y + (top ? 595 : -400));
+      g.addColorStop(0, "rgba(13,32,5," + alpha + ")");
+      g.addColorStop(0.53, "rgba(13,32,5," + alpha * 0.74 + ")");
+      g.addColorStop(1, "rgba(13,32,5,0)");
+      c.fillStyle = g;
+      c.fillRect(0, 0, 720, 1280);
+    }
+    window.renderFrame = (f) => {
+      const t = f / 24;
+      c.clearRect(0, 0, 720, 1280);
+      const ending = ease((t - 9.62) / 1.13);
+      if (t >= 3.5) {
+        const poses = [0, 1, 2].map((i) => {
+          const start = 3.65 + 2 * i,
+            phase = t - start;
+          const intro = 1 - ease(phase / 0.72);
+          const exit = i === 2 ? 0 : ease((phase - 1.94) / 0.56);
+          const h = 0.6 + 0.047 * ease(phase / 2.2);
+          const ground = i === 1 ? 0.799 : 0.765;
+          const small = i === 1 ? 0.398 : 0.371;
+          const x = 0.5 + intro * 1.18 - exit * 1.18;
+          const roll = 0.18 - 0.115 * Math.min(2.2, Math.max(0, phase));
+          return {
+            x: x * (1 - ending) + (0.5 + (i - 1) * 0.294) * ending,
+            y:
+              (0.47 + intro * 0.09 - 0.02 * phase) * (1 - ending) +
+              (ground - small * 0.5) * ending,
+            h: h * (1 - ending) + small * ending,
+            yaw:
+              (intro * 4.2 - exit * 2.4 + 0.21 * (phase - 1.2)) * (1 - ending),
+            roll: roll * (1 - ending),
+            pitch: 0.115 - ending * 0.035,
+            ground,
+            z: i === 1 ? 2 : 0,
+            contact: ending,
+          };
+        });
+        engine.render(poses);
+        c.drawImage(gl, 0, 0);
+      }
+      c.save();
+      if (t < 3.95) {
+        c.globalAlpha = 1 - ease((t - 3.6) / 0.35);
+        shade(true, 0.77);
+        const k = t < 1.86 ? 0 : 1,
+          q = k ? t - 1.86 : t;
+        c.translate(0, 28 * (1 - ease(q / 0.38)));
+        text("M A T C H A    L E A F L O W", 178, 24, 600, "#e0edb4");
+        text(k ? "Chậm một nhịp." : "Cậu làm đến", 282, 71);
+        text(k ? "Chạm nhịp Flow." : "đâu rồi?", 365, 72);
+      } else if (t < 10) {
+        const i = Math.max(0, Math.floor((t - 4) / 2));
+        const phase = t - 4 - i * 2;
+        shade(false, 0.9);
+        c.translate(0, 32 * (1 - ease(phase / 0.3)));
+        text("Matcha " + ["Oatmilk", "Fizz", "Yuzu"][i], 1045, 63);
+        text(
+          [
+            "Sữa yến mạch  ·  85 kcal",
+            "Sủi nhẹ  ·  0 kcal  ·  0 g đường",
+            "Cam quýt  ·  15 kcal",
+          ][i],
+          1110,
+          34,
+          600,
+          "#f2e5a2",
+        );
+      } else {
+        c.globalAlpha = ease((t - 10.46) / 0.37);
+        shade(true, 0.73);
+        c.translate(0, 30 * (1 - ease((t - 10.46) / 0.52)));
+        text("M A T C H A    L E A F L O W", 165, 25, 600, "#e0edb4");
+        text("Chọn nhịp của bạn.", 246, 60);
+        text("29.000đ / lon 250 ml", 314, 39, 600);
+        c.fillStyle = "#e8c252";
+        c.beginPath();
+        c.roundRect(83, 351, 554, 72, 36);
+        c.fill();
+        text("Mã giảm 5.000đ  ·  Hạn 7 ngày", 399, 32, 800, "#1e3b20");
+        shade(false, 0.68);
+        text("Ưu đãi dự kiến tại CVS tham gia", 1120, 29, 600);
+      }
+      c.restore();
+      return out.toDataURL("image/png").split(",")[1];
+    };
+  </script>
+</html>

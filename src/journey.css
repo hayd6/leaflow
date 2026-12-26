@@ -1,0 +1,128 @@
+.journey {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 8;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .recap .recap-grid {
+    padding-block: clamp(76px, 8vw, 132px);
+  }
+  footer .footer-grid {
+    padding-top: 78px;
+  }
+  .low-grid > div:first-child,
+  .split-heading,
+  .faq h2 {
+    clip-path: inset(-10% -4% -10% -4%);
+  }
+  .community-grid,
+  .flavor-grid,
+  .offers,
+  .gifts {
+    perspective: 1400px;
+  }
+  .recap:before {
+    mask-image: linear-gradient(transparent, black 15%, black 85%, transparent);
+  }
+  #studio .scene-line {
+    display: none;
+  }
+  .faq details[open] p {
+    animation: rise 0.36s ease-out;
+  }
+  .flavors {
+    overflow-x: clip;
+  }
+  .split-heading:focus-within {
+    clip-path: none !important;
+  }
+  .low-cards {
+    perspective: 1200px;
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .recap .recap-grid {
+    padding-block: 58px;
+  }
+  footer .footer-grid {
+    padding-top: 56px;
+  }
+}
+
+#can-canvas.flying {
+  position: fixed;
+  bottom: auto;
+  height: calc(100svh - var(--header));
+  min-height: 500px;
+  z-index: 10;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .has-flight {
+    --flight-space: min(16vw, 245px);
+  }
+  .has-flight :is(.recap-grid, .low-grid) {
+    padding-right: var(--flight-space);
+  }
+  .has-flight .recap-grid .film {
+    margin-inline: 0;
+  }
+  .has-flight .card-front img {
+    transform: none !important;
+  }
+  .has-flight .flavors .split-heading {
+    padding-right: calc(var(--flight-space) - var(--gutter));
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .has-flight {
+    --flight-space: min(18vw, 76px);
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .has-flight .flavor-card .flavor-kcal {
+    right: auto;
+    left: 5px;
+  }
+}
+
+.voucher-offer:has(#voucher-can:not([hidden])) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  margin-block: 24px;
+}
+.voucher-offer:has(#voucher-can:not([hidden])) .price {
+  margin: 0;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+#voucher-name {
+  font-size: clamp(1rem, 1.6vw, 1.5rem);
+}
+#voucher-can {
+  height: clamp(122px, 14vw, 198px);
+  width: auto;
+  aspect-ratio: 286/700;
+  margin-right: 5%;
+  transform: rotate(9deg);
+  filter: drop-shadow(5px 12px 7px #59380842);
+}
+#quiz-panel .quiz-result img {
+  aspect-ratio: 286/700;
+}
+.result-flight #quiz-panel .quiz-result img,
+.result-flight #voucher-can {
+  visibility: hidden;
+  transform: none;
+  animation: none;
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .has-flight #quiz-panel .quiz-result > div {
+    padding-right: 16px;
+  }
+}

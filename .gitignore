@@ -1,0 +1,10 @@
+/originals/
+/node_modules/
+/dist/
+/.cache/
+/test-results/
+*.log
+.env*
+Thumbs.db
+.DS_Store
+/release/

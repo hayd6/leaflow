@@ -1,0 +1,26 @@
+{
+  "name": "leaflow-own-your-pace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "qa": "node scripts/qa.mjs",
+    "render:film": "node scripts/render-film.mjs"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^6.0.0",
+    "gsap": "^3.13.0",
+    "lucide": "^1.96.0",
+    "qrcode": "^1.5.4",
+    "three": "^0.185.0"
+  },
+  "devDependencies": {
+    "jsqr": "^1.4.0",
+    "playwright": "^1.58.0",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.6"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "siteUrl": "",
+  "qrTargets": {},
+  "voucherQrTemplate": "{code}",
+  "shopLinks": {
+    "single": "",
+    "student": "",
+    "discovery": ""
+  }
+}

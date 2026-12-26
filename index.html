@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f4ec" />
+    <meta
+      name="description"
+      content="Khám phá ba vị Matcha LEAFLOW, chọn vị hợp nhịp và trải nghiệm chiến dịch OWN YOUR PACE."
+    />
+    <link rel="icon" href="./media/leaf.svg" />
+    <title>Matcha LEAFLOW® — Own Your Pace</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Đến nội dung chính</a>
+    <div class="campaign-line">
+      <span>Chiến dịch OWN YOUR PACE</span><i></i
+      ><span>Đồng giá đề xuất 29.000đ/lon 250 ml</span>
+    </div>
+    <header class="header">
+      <a class="brand" href="#top" aria-label="Matcha Leaflow – về đầu trang"
+        ><span class="logo-leaf" aria-hidden="true"></span
+        ><span
+          >MATCHA<br /><strong>LEAFLOW<sup>®</sup></strong></span
+        ></a
+      >
+      <nav aria-label="Điều hướng chính">
+        <a href="#huong-vi">3 Hương vị</a><a href="#mini-test">Test chọn nhịp</a
+        ><a href="#diem-ban">Điểm bán</a>
+      </nav>
+      <a class="button mini" href="#voucher"
+        ><i data-lucide="ticket-percent"></i>Nhận mã 5.000đ</a
+      >
+    </header>
+    <p class="source" id="source" hidden></p>
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-inner" id="studio" data-scene="0">
+          <div class="studio-art" aria-hidden="true">
+            <picture class="set-photo"
+              ><source
+                media="(max-width: 760px)"
+                srcset="./media/scenes/portrait-scene.webp" />
+              <img src="./media/scenes/studio.webp" fetchpriority="high" alt=""
+            /></picture>
+            <div class="set-photo" data-ingredient="oatmilk"></div>
+            <div class="set-photo" data-ingredient="fizz"></div>
+            <div class="set-photo" data-ingredient="yuzu"></div>
+          </div>
+          <div class="hero-grid">
+            <div class="hero-copy" id="intro">
+              <p class="eyebrow"><span class="rule"></span>OWN YOUR PACE</p>
+              <h1 id="hero-title">
+                Chậm <span class="low-word">(LOW)</span><br />một nhịp.<br /><em
+                  >Chạm nhịp Flow.</em
+                >
+              </h1>
+              <p class="intro">
+                1,5 g matcha Uji từ Kyoto trong lon 250 ml.<br />Ba hương vị cho
+                nhịp riêng của bạn.
+              </p>
+              <div class="actions">
+                <a class="button dark" href="#huong-vi"
+                  >Khám phá 3 vị <i data-lucide="arrow-down-right"></i></a
+                ><a class="button" href="#voucher">Nhận E-voucher -5.000đ</a>
+              </div>
+              <a class="watch-link" href="#recap"
+                ><span><i data-lucide="play"></i></span>Xem phim chiến dịch ·
+                15s</a
+              >
+            </div>
+            <div class="hero-copy story-text" id="story-text" hidden>
+              <p class="eyebrow" id="stage-number"></p>
+              <h2 id="stage-label"></h2>
+              <p class="intro" id="stage-counter"></p>
+              <div class="actions">
+                <button class="button dark" id="turn" type="button">
+                  <i data-lucide="rotate-3d"></i>Lật xem thành phần</button
+                ><a class="button outline" href="#mini-test">Test chọn nhịp</a>
+              </div>
+            </div>
+          </div>
+          <div
+            class="fallback-cans"
+            id="fallback-cans"
+            aria-hidden="true"
+          ></div>
+          <canvas
+            id="can-canvas"
+            aria-label="Lon 3D. Kéo ngang hoặc dùng phím mũi tên để xoay. Nhấn Home để về mặt trước."
+            tabindex="0"
+            hidden
+          ></canvas>
+          <button id="studio-hint" type="button" class="drag-hint" hidden>
+            <i data-lucide="rotate-3d"></i><span>Kéo để xoay 360°</span>
+          </button>
+          <div class="hero-bottom">
+            <button id="next-scene">
+              <i data-lucide="arrow-down"></i><span>Cuộn để khám phá</span>
+            </button>
+            <div
+              class="flavor-buttons"
+              role="group"
+              aria-label="Chọn cảnh"
+              id="flavor-buttons"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="recap" id="recap" aria-labelledby="recap-title">
+        <div class="section-wrap recap-grid">
+          <div>
+            <p class="eyebrow">PHIM CHIẾN DỊCH · 15 GIÂY</p>
+            <h2 id="recap-title">Một nhịp <em>cho mình.</em></h2>
+            <p>
+              Khám phá dòng matcha pha sẵn Natural Focus RTD và chọn vị hợp với
+              nhịp hôm nay.
+            </p>
+            <a class="button" href="#huong-vi"
+              >Chọn vị ngay <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="film">
+            <video
+              id="recap-video"
+              disablepictureinpicture
+              playsinline
+              preload="none"
+              data-poster="./media/film/recap-poster.webp"
+              aria-label="Phim chiến dịch Own Your Pace 15 giây"
+            >
+              <source src="./media/film/recap.mp4?v=2" type="video/mp4" />
+              <track
+                src="./media/film/recap.vi.vtt"
+                kind="captions"
+                label="Tiếng Việt"
+                srclang="vi"
+              />
+            </video>
+            <a class="film-skip" href="#huong-vi"
+              >Bỏ qua video → Chọn vị ngay</a
+            >
+            <div
+              class="film-controls"
+              role="group"
+              aria-label="Điều khiển phim"
+            >
+              <button type="button" id="film-play" aria-label="Phát phim">
+                <i data-lucide="play"></i><i data-lucide="pause"></i
+                ><i data-lucide="rotate-ccw"></i>
+              </button>
+              <span id="film-time">0:00</span>
+              <input
+                id="film-seek"
+                type="range"
+                min="0"
+                max="15"
+                value="0"
+                step="0.1"
+                aria-label="Tua phim"
+              />
+              <span>0:15</span>
+              <button type="button" id="film-sound" aria-label="Tắt tiếng">
+                <i data-lucide="volume-2"></i><i data-lucide="volume-x"></i>
+              </button>
+              <button type="button" id="film-expand" aria-label="Toàn màn hình">
+                <i data-lucide="maximize"></i><i data-lucide="minimize"></i>
+              </button>
+            </div>
+            <span id="film-message" role="status"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="low" aria-labelledby="low-title">
+        <div class="section-wrap low-grid">
+          <div>
+            <span class="eyebrow">OWN YOUR PACE</span>
+            <h2 id="low-title">Tại sao lại <em>là “LOW”?</em></h2>
+            <p>Chọn nhịp vừa sức để tiếp tục việc mình đang làm.</p>
+          </div>
+          <div class="low-cards">
+            <article>
+              <h3>LOW áp lực</h3>
+              <p>Cho mình 5 phút nghỉ khi quá tải.</p>
+            </article>
+            <article>
+              <h3>LOW-GI <small>dự kiến</small></h3>
+              <p>Oatmilk 85 kcal, vị yến mạch dịu nhẹ.</p>
+            </article>
+            <article>
+              <h3>LOW đường &amp; calo</h3>
+              <p>Fizz 0 kcal, 0 g đường. Yuzu 15 kcal.</p>
+            </article>
+            <article>
+              <h3>LOW-crash</h3>
+              <p>
+                Công thức dự kiến có 1,5 g Uji Matcha, 45 mg caffeine và 25 mg
+                L-theanine.
+              </p>
+            </article>
+          </div>
+          <p class="footnote">
+            Thông số dinh dưỡng thuộc cấu hình sản phẩm dự kiến và cần được kiểm
+            nghiệm, duyệt nhãn trước khi thương mại hóa.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="section-wrap flavors"
+        id="huong-vi"
+        aria-labelledby="flavors-title"
+      >
+        <div class="split-heading">
+          <h2 id="flavors-title">Ba vị. <em>Ba nhịp riêng.</em></h2>
+          <p>
+            Chạm vào lon để xem mặt sau và bảng thành phần. <br /><button
+              class="button outline"
+              id="compare-all"
+              aria-haspopup="dialog"
+            >
+              So sánh 3 vị ↗
+            </button>
+          </p>
+        </div>
+        <div class="flavor-grid" id="flavor-cards"></div>
+        <p class="note">
+          <strong>0 kcal không có nghĩa là 0 caffeine.</strong> Cả ba vị dự kiến
+          chứa khoảng 45 mg caffeine/lon. Tránh dùng cùng cà phê đậm hoặc nước
+          tăng lực và ưu tiên nghỉ ngơi đầy đủ.
+        </p>
+      </section>
+
+      <section
+        class="section-wrap quiz"
+        id="mini-test"
+        aria-labelledby="quiz-title"
+      >
+        <div class="split-heading">
+          <h2 id="quiz-title">Chọn vị <em>hợp nhịp.</em></h2>
+          <p>Ba câu hỏi, khoảng 30 giây.</p>
+        </div>
+        <div id="quiz-panel" class="quiz-panel"></div>
+      </section>
+
+      <section class="voucher" id="voucher" aria-labelledby="voucher-title">
+        <div class="section-wrap voucher-grid">
+          <div class="voucher-copy">
+            <p class="eyebrow">E-VOUCHER DÙNG THỬ TẠI CVS</p>
+            <h2 id="voucher-title">Một lon thử. <em>Bớt 5.000đ.</em></h2>
+            <div class="voucher-offer"><div><strong id="voucher-name" hidden></strong><div class="price"><del>29.000đ</del> <strong>24.000đ</strong></div></div><img id="voucher-can" alt="" hidden></div>
+            <p>
+              Cho 01 lon lẻ · Hạn 7 ngày · 01 mã/SĐT · Quỹ dự kiến 2.000 lượt
+              đổi.
+            </p>
+          </div>
+          <form id="voucher-form">
+            <details>
+              <summary>Điều khoản dùng mã</summary>
+              <p>
+                Mỗi mã dùng một lần cho một lon lẻ tại CVS tham gia. Không tự
+                động gia hạn hoặc cộng dồn với Student Combo, giảm 15% hay mua 2
+                tặng 1.
+              </p>
+            </details>
+            <label for="age">Nhóm độ tuổi</label
+            ><select id="age" name="age" required>
+              <option value="">Chọn độ tuổi</option>
+              <option value="under16">Dưới 16 tuổi</option>
+              <option value="16-17">16 – 17 tuổi</option>
+              <option value="18+">Từ 18 tuổi trở lên</option>
+            </select>
+            <p class="note" role="status" id="age-note" hidden>
+              Matcha LEAFLOW không thu thập dữ liệu cá nhân của người dưới 16
+              tuổi. Sản phẩm dự kiến chứa 45 mg caffeine/lon. Bạn vẫn có thể
+              <a href="#cong-dong">tải tài liệu học tập miễn phí</a>.
+            </p>
+            <fieldset id="voucher-fields" disabled>
+              <label for="phone">Số điện thoại</label
+              ><input
+                id="phone"
+                name="phone"
+                type="tel"
+                inputmode="numeric"
+                autocomplete="off"
+                pattern="0[35789][0-9]{8}"
+                maxlength="10"
+                required
+              />
+              <label for="voucher-flavor">Hương vị muốn thử</label
+              ><select id="voucher-flavor" name="flavor" required></select>
+              <label class="check"
+                ><input type="checkbox" name="terms" required /> Tôi xác nhận từ
+                đủ 16 tuổi và đồng ý với điều khoản sử dụng mã ưu đãi.</label
+              >
+              <label class="check" id="reminder" hidden
+                ><input type="checkbox" name="reminder" /> Đồng ý nhận 01 lời
+                nhắc qua Zalo/SMS trước khi mã hết hạn 24 giờ (mô phỏng).</label
+              >
+              <button class="button dark" type="submit">
+                Xác nhận &amp; lấy mã 5.000đ <span aria-hidden="true">↗</span>
+              </button>
+            </fieldset>
+          </form>
+        </div>
+      </section>
+
+      <section
+        class="section-wrap stores"
+        id="diem-ban"
+        aria-labelledby="stores-title"
+      >
+        <div class="split-heading">
+          <h2 id="stores-title">Ghé CVS. <em>Chọn combo.</em></h2>
+          <p>
+            Danh sách Circle K, GS25, FamilyMart và gian hàng TikTok Shop,
+            Shopee Mall là mô hình phân phối dự kiến, chưa xác nhận hợp tác.
+          </p>
+        </div>
+        <div class="locator">
+          <div class="locator-controls">
+            <h3>Tìm cụm điểm bán</h3>
+            <p>200 điểm thí điểm dự kiến</p>
+            <div
+              id="cities"
+              class="city-buttons"
+              aria-label="Chọn thành phố"
+            ></div>
+            <label for="store-area">Cụm trường hoặc khu vực</label
+            ><select id="store-area"></select>
+            <div
+              class="area-map"
+              id="area-map"
+              role="group"
+              aria-label="Sơ đồ các cụm thí điểm, không theo tỷ lệ"
+            ></div>
+            <small
+              >Sơ đồ · Chọn cụm rồi mở cửa hàng trên Google
+              Maps.</small
+            >
+          </div>
+          <div
+            id="store-results"
+            class="locator-results"
+            aria-live="polite"
+          ></div>
+        </div>
+        <div class="offers" id="offers"></div>
+        <p class="footnote offer-note">
+          Tuần 5–6 dự kiến có ưu đãi giảm 15% hoặc mua 2 tặng 1 tại một số điểm
+          bán. Mỗi đơn áp dụng một ưu đãi.
+        </p>
+      </section>
+
+      <section
+        class="community"
+        id="cong-dong"
+        aria-labelledby="community-title"
+      >
+        <div class="section-wrap">
+          <div class="split-heading">
+            <h2 id="community-title">Cùng <em>chạm nhịp.</em></h2>
+            <p>Hoạt động và quà tặng từ OWN YOUR PACE.</p>
+          </div>
+          <div class="community-grid">
+            <article>
+              <small>TUẦN 3–4</small>
+              <h3>Trạm Tiếp Nhịp Flow</h3>
+              <p>
+                Trải nghiệm ba hương vị tại Open Day, Career Fair và các trạm
+                mùa thi.
+              </p>
+            </article>
+            <article>
+              <small>TUẦN 5–6</small>
+              <h3>#ChamMotNhip</h3>
+              <p>
+                Chia sẻ một cột mốc nhỏ với #OwnYourPace. Bạn có thể tham gia
+                miễn phí, không cần mua hàng.
+              </p>
+            </article>
+            <article>
+              <small>NGÀY 33–42</small>
+              <h3>Minigame cuối chiến dịch</h3>
+              <p>110 giải dự kiến, công bố tại Mega Live tuần 6.</p>
+            </article>
+          </div>
+          <div class="gifts">
+            <a
+              href="./media/gifts/cam-nang-phong-van.pdf"
+              download
+              data-gift="interview"
+              ><span
+                ><small>PDF · 4 TRANG</small
+                ><strong>Giữ nhịp bình tĩnh khi phỏng vấn</strong></span
+              ><b aria-hidden="true">↓</b></a
+            ><a
+              href="./media/gifts/template-on-thi.png"
+              download
+              data-gift="study"
+              ><span
+                ><small>PNG · 1 TRANG</small
+                ><strong>Template 3 ô chia buổi ôn thi</strong></span
+              ><b aria-hidden="true">↓</b></a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="section-wrap faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Bạn hỏi, <em>LEAFLOW đáp.</em></h2>
+        <div>
+          <details>
+            <summary>Cả ba vị đều không đường?</summary>
+            <p>
+              Chỉ Fizz có cấu hình dự kiến 0 g đường. Thông số các vị khác sẽ
+              được công bố sau kiểm nghiệm.
+            </p>
+          </details>
+          <details>
+            <summary>0 kcal có phải là 0 caffeine?</summary>
+            <p>
+              Fizz dự kiến có 0 kcal và khoảng 45 mg caffeine/lon 250 ml, tương
+              tự hai vị còn lại về lượng caffeine.
+            </p>
+          </details>
+          <details>
+            <summary>Có nên uống để kéo dài giờ học ban đêm?</summary>
+            <p>
+              LEAFLOW khuyến khích nghỉ đúng nhịp và ngủ đủ. Tránh dùng với cà
+              phê đậm hoặc nước tăng lực.
+            </p>
+          </details>
+          <details>
+            <summary>E-voucher có cộng dồn với Student Combo?</summary>
+            <p>
+              Mỗi mã chỉ áp dụng cho 01 lon lẻ và không cộng dồn với Student
+              Combo, giảm 15% hoặc mua 2 tặng 1.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="section-wrap footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top"
+            ><span class="logo-leaf" aria-hidden="true"></span
+            ><span
+              >MATCHA<br /><strong>LEAFLOW<sup>®</sup></strong></span
+            ></a
+          >
+          <span class="footer-tag">Natural Focus RTD · 250 ml</span>
+          <p>Matcha Uji pha sẵn với ba lựa chọn từ yến mạch béo dịu đến vị sủi nhẹ và cam quýt Yuzu.</p>
+          
+        </div>
+        <nav class="footer-links" aria-label="Sản phẩm LEAFLOW">
+          <h2>Sản phẩm</h2>
+          <ul>
+            <li><a href="#vi-oatmilk">Matcha Oatmilk</a></li>
+            <li><a href="#vi-fizz">Matcha Fizz</a></li>
+            <li><a href="#vi-yuzu">Matcha Yuzu</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-links" aria-label="Khám phá LEAFLOW">
+          <h2>Khám phá</h2>
+          <ul>
+            <li><a href="#mini-test">Trắc nghiệm chọn vị</a></li>
+            <li><a href="#voucher">Nhận voucher</a></li>
+            <li><a href="#diem-ban">Điểm bán dự kiến</a></li>
+            <li><a href="#cong-dong">Hoạt động và quà tặng</a></li>
+          </ul>
+        </nav>
+        <div class="footer-project">
+          <h2>Kết nối</h2>
+          <a class="footer-social" href="https://www.facebook.com/profile.php?id=61597718439030">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+              <path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H8v3h2.6v8H14z"/>
+            </svg>
+            LEAFLOW trên Facebook ↗
+          </a>
+        </div>
+        <div class="footer-notes">
+          <p><strong>Caffeine</strong> · Dự kiến 45 mg mỗi lon 250 ml.</p>
+          <p>
+            <strong>Quyền riêng tư</strong> · Không thu dữ liệu cá nhân dưới 16 tuổi. Không tiếp thị lại dưới 18
+            tuổi.
+          </p>
+        </div>
+        <div class="footer-bottom">
+          <span>Matcha LEAFLOW · Product Concept · Case Study 03 · Nhóm 10 (IMCO334008_02)</span>
+          <div class="footer-tools">
+            <button id="privacy-open" class="link-button" type="button">
+              Tùy chọn đo lường
+            </button>
+            <a href="./admin/qr.html">Quản lý QR</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <div class="bottom-bar" aria-label="Thao tác nhanh">
+      <a href="#voucher">Nhận mã 5.000đ</a
+      ><a href="#diem-ban">Tìm CVS gần bạn</a>
+    </div>
+    <dialog id="voucher-dialog">
+      <form method="dialog">
+        <button aria-label="Đóng" class="close">×</button>
+      </form>
+      <div class="dialog-content" id="voucher-result"></div>
+    </dialog>
+    <dialog id="privacy-dialog">
+      <form method="dialog" class="dialog-content">
+        <button aria-label="Đóng" class="close" value="close">×</button>
+        <h2>Tùy chọn đo lường</h2>
+        <p>
+          Bật bộ đếm sự kiện demo trên thiết bị này. Trang demo không gửi dữ
+          liệu đến dịch vụ phân tích.
+        </p>
+        <p id="measurement-status"></p>
+        <pre id="event-log"></pre>
+        <div class="actions">
+          <button class="button dark" value="allow">Cho phép</button
+          ><button class="button outline" value="deny">Tắt đo lường</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
